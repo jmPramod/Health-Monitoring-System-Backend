@@ -245,7 +245,7 @@ export const updatePatientController = async (
   try {
     const { patientId } = req.params;
 
-    const patient = await patientSchema.findOne({ patient_id: patientId });
+    const patient = await patientSchema.findById(patientId);
     if (!patient) {
       return next(createError(404, "Patient not found"));
     }
